@@ -1,0 +1,98 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Build Android App",
+			"type": "shell",
+			"command": "./gradlew",
+			"args": [
+				"assembleDebug"
+			],
+			"group": {
+				"kind": "build",
+				"isDefault": true
+			},
+			"presentation": {
+				"reveal": "always",
+				"panel": "new"
+			},
+			"problemMatcher": []
+		},
+		{
+			"label": "Clean Build",
+			"type": "shell",
+			"command": "./gradlew",
+			"args": [
+				"clean",
+				"build"
+			],
+			"group": "build",
+			"presentation": {
+				"reveal": "always",
+				"panel": "new"
+			},
+			"problemMatcher": []
+		},
+		{
+			"label": "Install on Device/Emulator",
+			"type": "shell",
+			"command": "./gradlew",
+			"args": [
+				"installDebug"
+			],
+			"group": "test",
+			"presentation": {
+				"reveal": "always",
+				"panel": "new"
+			},
+			"problemMatcher": [],
+			"dependsOn": [
+				"Build Android App"
+			]
+		},
+		{
+			"label": "Run on Device/Emulator",
+			"type": "shell",
+			"command": "./gradlew",
+			"args": [
+				"installDebug"
+			],
+			"windows": {
+				"command": "cmd",
+				"args": [
+					"/c",
+					"gradlew.bat installDebug && adb shell am start -n com.example.mobile_project/.MainActivity"
+				]
+			},
+			"group": "test",
+			"presentation": {
+				"reveal": "always",
+				"panel": "new"
+			},
+			"problemMatcher": []
+		},
+		{
+			"label": "List Connected Devices",
+			"type": "shell",
+			"command": "adb",
+			"args": [
+				"devices"
+			],
+			"presentation": {
+				"reveal": "always",
+				"panel": "new"
+			},
+			"problemMatcher": []
+		},
+		{
+			"label": "Run Kotlin App (New Package)",
+			"type": "shell",
+			"command": "cmd",
+			"args": [
+				"/c",
+				"gradlew.bat installDebug && adb shell am start -n com.example.mobile_project/.MainActivity"
+			],
+			"group": "test"
+		}
+	]
+}

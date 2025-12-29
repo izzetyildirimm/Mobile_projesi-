@@ -1,0 +1,12 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "type": "java",
+            "name": "Android App",
+            "request": "launch",
+            "mainClass": "",
+            "preLaunchTask": "Install on Device/Emulator"
+        }
+    ]
+}
